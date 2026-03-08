@@ -1,0 +1,363 @@
+/* ═══════════════════════════════════════════════
+   Invoice.css — printable invoice modal styles
+   ═══════════════════════════════════════════════ */
+
+/* ── Overlay ── */
+.inv-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 9000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 40px;
+  overflow-y: auto;
+}
+
+/* ── Modal shell ── */
+.inv-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 880px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  margin: auto;
+}
+
+/* ── Action bar ── */
+.inv-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1E3A8A;
+  color: #fff;
+  padding: 14px 20px;
+  gap: 12px;
+}
+
+.inv-action-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.inv-action-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.inv-btn-print {
+  background: #fff;
+  color: #1E3A8A;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.inv-btn-print:hover { background: #EFF6FF; }
+
+.inv-btn-close {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.inv-btn-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ── Paper (printable area) ── */
+.inv-paper {
+  padding: 40px 44px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: #1A1A2E;
+  line-height: 1.55;
+}
+
+/* ── Header ── */
+.inv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.inv-company-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.inv-logo {
+  width: 54px;
+  height: 54px;
+  background: #1E3A8A;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.inv-company-info h1 {
+  margin: 0 0 3px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1E3A8A;
+}
+
+.inv-company-info p {
+  margin: 2px 0;
+  color: #64748B;
+  font-size: 12px;
+}
+
+.inv-doc-block { text-align: right; }
+
+.inv-doc-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1E3A8A;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.inv-meta-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.inv-meta-table td {
+  padding: 3px 8px;
+  vertical-align: middle;
+}
+
+.inv-meta-table td:first-child {
+  color: #64748B;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.inv-meta-table td:last-child { text-align: right; }
+
+/* status badges */
+.inv-status-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.inv-status-paid    { background: #DCFCE7; color: #15803D; }
+.inv-status-pending { background: #FEF9C3; color: #B45309; }
+.inv-status-failed  { background: #FEE2E2; color: #DC2626; }
+
+/* ── Divider ── */
+.inv-rule {
+  border: none;
+  border-top: 2px solid #E2E8F0;
+  margin: 20px 0;
+}
+
+/* ── Bill To / Ship To ── */
+.inv-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.inv-party-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.inv-party-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #94A3B8;
+  margin-bottom: 6px;
+}
+
+.inv-party-box strong {
+  display: block;
+  font-size: 13px;
+  color: #1E293B;
+}
+
+/* ── Items table ── */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 12px;
+}
+
+.inv-table th {
+  background: #1E3A8A;
+  color: #fff;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+
+.inv-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #374151;
+}
+
+.inv-table tbody tr:last-child td { border-bottom: none; }
+.inv-table tbody tr:nth-child(even) { background: #F8FAFC; }
+
+.inv-th-no, .inv-td-no {
+  width: 36px;
+  text-align: center !important;
+}
+
+.inv-th-num, .inv-td-num { text-align: right !important; }
+
+/* ── Summary ── */
+.inv-summary {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.inv-summary-rows {
+  width: 320px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.inv-sum-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #4B5563;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.inv-sum-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #1E3A8A;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.inv-free { color: #16A34A; font-weight: 600; }
+
+/* ── Payment ref ── */
+.inv-payref {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #1E40AF;
+  margin-bottom: 12px;
+}
+
+.inv-payref code {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ── Notes ── */
+.inv-notes {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #92400E;
+  margin-bottom: 20px;
+}
+
+/* ── Footer ── */
+.inv-footer {
+  margin-top: 28px;
+  text-align: center;
+  border-top: 1px dashed #CBD5E1;
+  padding-top: 16px;
+}
+
+.inv-footer-main {
+  font-weight: 600;
+  color: #1E3A8A;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.inv-footer-sub {
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+/* ═══════════════════════════════════════
+   PRINT STYLES
+   ═══════════════════════════════════════ */
+@media print {
+  /* hide everything on the page */
+  body * { visibility: hidden; }
+
+  /* show only the invoice paper */
+  #invoice-content,
+  #invoice-content * { visibility: visible; }
+
+  #invoice-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 32px;
+    background: #fff;
+  }
+
+  /* hide action bar */
+  .no-print { display: none !important; }
+
+  /* reset modal shadow for print */
+  .inv-modal {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .inv-paper { padding: 20px 16px; }
+  .inv-head { flex-direction: column; gap: 16px; }
+  .inv-doc-block { text-align: left; }
+  .inv-parties { grid-template-columns: 1fr; }
+  .inv-summary { justify-content: stretch; }
+  .inv-summary-rows { width: 100%; }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CEE CEE Enterprises — Project Notes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #fff;
+      padding: 40px 50px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 {
+      font-size: 26px;
+      color: #1e3a5f;
+      border-bottom: 3px solid #2563eb;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: #6b7280;
+      font-size: 12px;
+      margin-bottom: 30px;
+    }
+    h2 {
+      font-size: 16px;
+      color: #1e3a5f;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 7px 12px;
+      margin: 28px 0 12px;
+      border-radius: 0 4px 4px 0;
+    }
+    h3 {
+      font-size: 13px;
+      color: #374151;
+      margin: 16px 0 6px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    thead tr {
+      background: #1e3a5f;
+      color: #fff;
+    }
+    thead th {
+      padding: 8px 12px;
+      text-align: left;
+    }
+    tbody tr:nth-child(even) { background: #f0f7ff; }
+    tbody tr:nth-child(odd)  { background: #fff; }
+    td { padding: 7px 12px; border-bottom: 1px solid #e5e7eb; }
+    code {
+      background: #f3f4f6;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+      color: #dc2626;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 10px 0 16px;
+      white-space: pre-wrap;
+    }
+    pre .comment { color: #94a3b8; }
+    ul { padding-left: 20px; }
+    ul li { margin: 5px 0; }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .badge.green  { background: #dcfce7; color: #16a34a; }
+    .badge.orange { background: #ffedd5; color: #ea580c; }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #2563eb;
+      font-size: 13px;
+    }
+    .url {
+      font-size: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 4px;
+      color: #15803d;
+      font-family: monospace;
+      margin: 4px 0;
+    }
+    @media print {
+      body { padding: 20px 30px; }
+      h2 { break-before: auto; }
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CEE CEE Enterprises</h1>
+  <div class="subtitle">Wholesale Grocery B2B E-commerce Platform &nbsp;|&nbsp; Project Notes &amp; Tech Stack &nbsp;|&nbsp; March 2026</div>
+
+  <!-- ── Overview ── -->
+  <h2>Project Overview</h2>
+  <p>A full-stack wholesale grocery ordering platform. Admins manage products and orders; registered business clients browse the catalogue, add items to cart, and place bulk orders.</p>
+
+  <!-- ── Servers ── -->
+  <h2>Running the Project</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Backend Server</h3>
+      <pre><span class="comment"># in a terminal</span>
+cd "E:\Consultancy project\backend"
+node server.js</pre>
+      <div class="url">http://localhost:5000</div>
+    </div>
+    <div class="card">
+      <h3>Frontend Server</h3>
+      <pre><span class="comment"># in another terminal</span>
+cd "E:\Consultancy project\frontend\vite-project"
+npm run dev</pre>
+      <div class="url">http://localhost:5173</div>
+    </div>
+  </div>
+
+  <h3>If you get EADDRINUSE (port already in use)</h3>
+  <pre><span class="comment"># Find PID using port 5000</span>
+netstat -ano | findstr ":5000"
+
+<span class="comment"># Kill it (replace 1256 with actual PID)</span>
+taskkill /PID 1256 /F</pre>
+
+  <!-- ── Tech Stack ── -->
+  <h2>Tech Stack</h2>
+
+  <h3>Backend</h3>
+  <table>
+    <thead><tr><th>Tool</th><th>Version</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Node.js</strong></td><td>v24.8.0</td><td>JavaScript runtime environment</td></tr>
+      <tr><td><strong>Express.js</strong></td><td>^4.18.3</td><td>Web server &amp; REST API framework</td></tr>
+      <tr><td><strong>MongoDB</strong></td><td>Local</td><td>NoSQL database (stores users, products, orders)</td></tr>
+      <tr><td><strong>Mongoose</strong></td><td>^8.3.1</td><td>MongoDB ODM — schemas &amp; models</td></tr>
+      <tr><td><strong>bcryptjs</strong></td><td>^2.4.3</td><td>Secure password hashing</td></tr>
+      <tr><td><strong>jsonwebtoken</strong></td><td>^9.0.2</td><td>JWT-based user authentication</td></tr>
+      <tr><td><strong>express-validator</strong></td><td>^7.0.1</td><td>Input validation &amp; sanitization</td></tr>
+      <tr><td><strong>cors</strong></td><td>^2.8.5</td><td>Cross-origin resource sharing</td></tr>
+      <tr><td><strong>dotenv</strong></td><td>^16.4.5</td><td>Environment variable management (.env)</td></tr>
+      <tr><td><strong>nodemon</strong></td><td>^3.1.0</td><td>Auto-restart on file change (dev only)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Frontend</h3>
+  <table>
+    <thead><tr><th>Tool</th><th>Version</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><strong>React</strong></td><td>^19.2.0</td><td>UI component library</td></tr>
+      <tr><td><strong>Vite</strong></td><td>^7.3.1</td><td>Build tool &amp; fast dev server</td></tr>
+      <tr><td><strong>React Router DOM</strong></td><td>^7.13.1</td><td>Client-side page routing</td></tr>
+      <tr><td><strong>Recharts</strong></td><td>^3.7.0</td><td>Charts in Admin Analytics tab</td></tr>
+      <tr><td><strong>ESLint</strong></td><td>^9.39.1</td><td>Code quality linting</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── Folder Structure ── -->
+  <h2>Project Folder Structure</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Backend</h3>
+      <pre>backend/
+├── server.js          ← Express entry point
+├── config/
+│   └── db.js          ← MongoDB connection
+├── middleware/
+│   └── auth.js        ← JWT protect + adminOnly
+├── models/
+│   ├── User.js
+│   ├── Order.js
+│   └── Product.js
+├── routes/
+│   ├── auth.js
+│   ├── orders.js
+│   └── products.js
+└── seed/
+    └── seedProducts.js</pre>
+    </div>
+    <div class="card">
+      <h3>Frontend</h3>
+      <pre>frontend/vite-project/src/
+├── App.jsx
+├── pages/
+│   ├── Login.jsx
+│   ├── AdminDashboard.jsx
+│   └── UserDashboard.jsx
+├── components/
+│   ├── Hero.jsx
+│   ├── FeaturedProducts.jsx
+│   ├── Navigation.jsx
+│   └── ... (5 more)
+├── context/
+│   ├── AuthContext.jsx
+│   └── CartContext.jsx
+└── styles/
+    └── *.css</pre>
+    </div>
+  </div>
+
+  <!-- ── API Endpoints ── -->
+  <h2>API Endpoints</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Route</th><th>Access</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge green">POST</span></td><td><code>/api/auth/register</code></td><td>Public</td><td>Register new user</td></tr>
+      <tr><td><span class="badge green">POST</span></td><td><code>/api/auth/login</code></td><td>Public</td><td>Login, returns JWT token</td></tr>
+      <tr><td><span class="badge">GET</span></td><td><code>/api/products</code></td><td>Public</td><td>Get all active products (storefront)</td></tr>
+      <tr><td><span class="badge">GET</span></td><td><code>/api/products/all</code></td><td>Admin only</td><td>Get ALL products including inactive</td></tr>
+      <tr><td><span class="badge green">POST</span></td><td><code>/api/products</code></td><td>Admin only</td><td>Create new product</td></tr>
+      <tr><td><span class="badge orange">PUT</span></td><td><code>/api/products/:id</code></td><td>Admin only</td><td>Update product</td></tr>
+      <tr><td><span class="badge" style="background:#fee2e2;color:#dc2626">DELETE</span></td><td><code>/api/products/:id</code></td><td>Admin only</td><td>Delete product</td></tr>
+      <tr><td><span class="badge">GET</span></td><td><code>/api/orders</code></td><td>Protected</td><td>Get orders</td></tr>
+      <tr><td><span class="badge green">POST</span></td><td><code>/api/orders</code></td><td>Protected</td><td>Place new order</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── Database ── -->
+  <h2>Database</h2>
+  <ul>
+    <li><strong>MongoDB</strong> running locally on your machine</li>
+    <li><strong>28 products</strong> seeded across 5 categories</li>
+    <li>Categories: <code>Rice &amp; Grains</code>, <code>Pulses &amp; Lentils</code>, <code>Spices &amp; Masala</code>, <code>Cooking Oils</code>, <code>Sugar &amp; Dry Goods</code></li>
+    <li>To re-seed: <code>cd backend</code> → <code>npm run seed</code> (only needed if DB is wiped)</li>
+  </ul>
+
+  <!-- ── Product Model ── -->
+  <h2>Product Model Fields</h2>
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td>String</td><td>Product name</td></tr>
+      <tr><td><code>category</code></td><td>String</td><td>Category (Rice &amp; Grains, etc.)</td></tr>
+      <tr><td><code>price</code></td><td>Number</td><td>Price in ₹</td></tr>
+      <tr><td><code>unit</code></td><td>String</td><td>kg, litre, pack, etc.</td></tr>
+      <tr><td><code>stock</code></td><td>Number</td><td>Quantity in stock</td></tr>
+      <tr><td><code>status</code></td><td>String</td><td>Active / Low Stock / Out of Stock</td></tr>
+      <tr><td><code>image</code></td><td>String</td><td>Emoji icon (e.g. 🌾)</td></tr>
+      <tr><td><code>color</code></td><td>String</td><td>Hex color for card background</td></tr>
+      <tr><td><code>tag</code></td><td>String</td><td>Label like "Best Seller", "New"</td></tr>
+      <tr><td><code>description</code></td><td>String</td><td>Short product description</td></tr>
+      <tr><td><code>isActive</code></td><td>Boolean</td><td>Show/hide on storefront</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── Features Built ── -->
+  <h2>Features Built</h2>
+  <ul>
+    <li>User registration &amp; login with JWT authentication</li>
+    <li>Admin Dashboard — Products tab (add, edit, delete products via API)</li>
+    <li>Admin Dashboard — Orders tab with full order item detail modal</li>
+    <li>Admin Dashboard — Customers &amp; Analytics tabs</li>
+    <li>User Dashboard — Browse products by category, add to cart, place orders</li>
+    <li>Homepage — Featured products fetched live from backend</li>
+    <li>All product data stored in MongoDB (no hardcoded data in frontend)</li>
+    <li>28 products seeded into database</li>
+  </ul>
+
+  <div class="footer">CEE CEE Enterprises &nbsp;·&nbsp; Generated March 2026 &nbsp;·&nbsp; Open in Chrome → Ctrl+P → Save as PDF</div>
+
+</body>
+</html>

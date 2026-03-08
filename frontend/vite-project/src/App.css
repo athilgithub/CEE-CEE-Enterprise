@@ -1,0 +1,117 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Royal Blue scale */
+  --blue-900: #1E3A8A;
+  --blue-800: #1E40AF;
+  --blue-700: #1D4ED8;
+  --blue-600: #2563EB;
+  --blue-100: #DBEAFE;
+  --blue-50:  #EFF6FF;
+
+  /* Indian saffron accent */
+  --saffron:  #F97316;
+  --saffron-dark: #EA580C;
+  --saffron-light: #FFF7ED;
+
+  /* Indian green (decorative) */
+  --indian-green: #16A34A;
+
+  /* Neutrals */
+  --white:      #ffffff;
+  --bg-soft:    #F8FAFF;
+  --text-dark:  #0F172A;
+  --text-mid:   #475569;
+  --text-light: #94A3B8;
+  --border:     #E2E8F0;
+  --radius:     12px;
+
+  /* Legacy aliases (keep components working) */
+  --primary: var(--blue-900);
+  --accent:  var(--saffron);
+}
+
+body {
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 900;
+  color: var(--blue-900);
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-primary {
+  background-color: var(--blue-800);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--saffron);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+}
+
+.btn-secondary {
+  background-color: var(--saffron);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: var(--saffron-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}

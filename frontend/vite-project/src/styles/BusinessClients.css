@@ -1,0 +1,176 @@
+/* ===== BUSINESS CLIENTS — Royal Blue & White ===== */
+.business-clients {
+  padding: 0 0 100px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Scrolling ticker */
+.bc-ticker {
+  background: #1E3A8A;
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-bottom: 72px;
+}
+.bc-ticker-track {
+  display: inline-flex;
+  animation: ticker-scroll 28s linear infinite;
+}
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.bc-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  padding: 0 28px;
+}
+.bc-ticker-dot { color: #F97316; font-size: 0.6rem; }
+
+/* Header */
+.bc-header { text-align: center; margin-bottom: 56px; }
+.bc-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2563EB;
+  margin-bottom: 12px;
+}
+.bc-title {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 900;
+  color: #1E3A8A;
+  line-height: 1.15;
+  margin: 0 0 16px;
+  letter-spacing: -1px;
+}
+.bc-title-accent { color: #F97316; }
+.bc-subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Grid */
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* Card */
+.client-badge {
+  border-radius: 22px;
+  padding: 32px 24px;
+  border: 1.5px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+  transition: transform 0.28s cubic-bezier(.34,1.56,.64,1), box-shadow 0.28s ease, border-color 0.25s ease;
+  animation: bc-fadein 0.5s ease both;
+  animation-delay: var(--delay, 0s);
+  position: relative;
+  overflow: hidden;
+}
+.client-badge::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563EB, #F97316);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.client-badge:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.1);
+  border-color: transparent;
+}
+.client-badge:hover::after { transform: scaleX(1); }
+@keyframes bc-fadein {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.client-icon-wrap {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.client-icon {
+  font-size: 1.9rem;
+  display: block;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+.client-badge:hover .client-icon { transform: scale(1.18) rotate(-4deg); }
+
+.client-body { flex: 1; }
+.client-body h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1E3A8A;
+  margin: 0 0 7px;
+}
+.client-body p {
+  font-size: 0.84rem;
+  color: #6b7280;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.client-count {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 14px;
+  border-top: 1px solid #f0f0f0;
+}
+.client-count-num {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #2563EB;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.client-count-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .clients-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .business-clients { padding-bottom: 72px; }
+  .bc-header { margin-bottom: 40px; }
+  .bc-ticker { margin-bottom: 48px; }
+  .clients-grid { gap: 16px; }
+  .client-badge { padding: 24px 20px; }
+}
+@media (max-width: 480px) {
+  .business-clients { padding-bottom: 56px; }
+  .clients-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .client-badge { padding: 20px 14px; gap: 12px; }
+  .client-icon-wrap { width: 48px; height: 48px; }
+  .client-icon { font-size: 1.5rem; }
+}
